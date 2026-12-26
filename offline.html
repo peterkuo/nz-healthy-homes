@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="NZ Healthy Homes & Notice — offline checklist for New Zealand Tenancy Services 5 Healthy Homes standards and 21/28/42/90-day termination notice date checker.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NZ Healthy Homes & Notice">
+  <meta property="og:description" content="Check New Zealand Healthy Homes 5 standards (18°C, insulation, ventilation, moisture, draughts) and 21/28/42/90-day termination notice dates offline.">
+  <title>NZ Healthy Homes &amp; Notice</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #252f28;
+  --muted: #5b665e;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --warn: #9a5b13;
+  --warn-soft: #fbf2e1;
+  --danger: #a63429;
+  --danger-soft: #faeae8;
+  --line: #e2e0d5;
+  --soft: #ebe8dd;
+  --radius: 14px;
+  --tap-min: 44px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box }
+
+/* Keep the backdrop full-bleed and the header below the upper blur. */
+:root { --top-gap: 40px }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px) }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 48rem);
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+.beta-tag { color: var(--muted); font-weight: 500 }
+.byline { color: var(--muted); opacity: 0.85 }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+button, select, input[type="date"], #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 0;
+  border-radius: 11px;
+  background: var(--soft);
+  color: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#language {
+  min-width: max(7.2rem, 110px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+button:active { filter: brightness(0.92) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-card { gap: 10px }
+
+.hero-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hero-pane {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.hero-pane-sep {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 14px;
+}
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-pill[data-status="neutral"] { background: var(--soft); color: var(--ink) }
+.status-pill[data-status="progress"] { background: var(--warn-soft); color: var(--warn) }
+.status-pill[data-status="issue"] { background: var(--danger-soft); color: var(--danger) }
+
+.hero-num {
+  font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.sub-metric {
+  font-size: 0.84rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.num { font-variant-numeric: tabular-nums }
+.muted { color: var(--muted); font-size: 0.84rem }
+.accent-text { color: var(--accent) }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  min-height: 52px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+
+.seg-btn strong {
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.seg-btn small {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.seg-btn[aria-pressed="true"] small {
+  color: #e6eee9;
+}
+
+.rule-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.date-row {
+  display: flex;
+  gap: 10px;
+  align-items: end;
+}
+
+.date-field {
+  flex: 1 1 auto;
+}
+
+.date-input-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#servedDate {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  cursor: text;
+}
+
+.btn-today {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bd-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.bd-cell span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.bd-cell strong {
+  font-size: 0.92rem;
+}
+
+.std-list {
+  display: grid;
+  gap: 8px;
+}
+
+.std-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.std-row[data-state="pass"] {
+  background: #f3f7f4;
+  border-color: #b7cdbf;
+}
+
+.std-row[data-state="fail"] {
+  background: #fcf3f2;
+  border-color: #e4bbb7;
+}
+
+.std-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.std-ico {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.std-row[data-state="fail"] .std-ico { stroke: var(--danger) }
+
+.std-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.std-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.std-title-line strong {
+  font-size: 0.94rem;
+}
+
+.std-metric {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+}
+
+.std-copy p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+.std-actions {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.std-btn {
+  min-width: 58px;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.std-btn[data-val="pass"][aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.std-btn[data-val="fail"][aria-pressed="true"] {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  flex: 1 1 12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 14px;
+}
+
+.btn-ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .hero-split { grid-template-columns: 1fr; gap: 10px }
+  .hero-pane-sep { border-inline-start: 0; padding-inline-start: 0; border-top: 1px solid var(--line); padding-top: 10px }
+  .preset-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .std-row { flex-direction: column; align-items: stretch }
+  .std-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+
+/* Help dialog & template update/history/footer rules */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+h2 { margin: 0 }
+h3 { margin: 1rem 0 .25rem; font-size: 1rem }
+p { margin-top: .25rem }
+
+#share {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #fff;
+}
+
+.help-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center }
+footer a, summary { color: var(--accent); cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+
+#update[hidden] { display: none }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; margin-top: 12px }
+#update:disabled { opacity: .6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: .94rem }
+#offline { overflow-wrap: anywhere }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line, #d3d3c9); overflow-wrap: anywhere }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#versions[open] { padding-bottom: 10px }
+#versions p { margin: 6px 0 12px; font-size: .94rem; line-height: 1.5 }
+.current-version { font-weight: 600 }
+#pastVersions { list-style: none; padding: 0; margin: 0 }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line, #d3d3c9); flex-wrap: wrap }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#pastVersions time { display: block; font-weight: 400; font-size: .85rem; color: var(--muted) }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100% }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer }
+#versions [hidden] { display: none }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+#pastVersions a:active { opacity: .72 }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .92rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+#toast:popover-open, #toast.show { opacity: 1 }
+#toast.has-action { pointer-events: auto }
+#undoBtn[hidden] { display: none }
+#undoBtn {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">NZ Healthy Homes &amp; Notice</strong>
+          <span class="region-badge" data-text="regionBadge">NZ Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-split">
+        <div class="hero-pane">
+          <div class="hero-head">
+            <span class="label" data-text="heroNoticeLabel">Earliest termination date</span>
+            <span id="noticeBadge" class="status-pill" data-status="neutral">Tenant 21d</span>
+          </div>
+          <output id="endDateValue" class="hero-num" dir="ltr">—</output>
+          <span id="noticeSub" class="sub-metric num"></span>
+        </div>
+        <div class="hero-pane hero-pane-sep">
+          <div class="hero-head">
+            <span class="label" data-text="heroHhLabel">Healthy Homes check</span>
+            <span id="hhBadge" class="status-pill" data-status="progress">Checking (0/5)</span>
+          </div>
+          <output id="hhScoreValue" class="hero-num" dir="ltr">0 / 5</output>
+          <span id="hhSub" class="sub-metric num"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-text="noticeSectionTitle">Termination Notice Checker</h2>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="noticePresetLabel">Notice period (RTA 2025–2026)</span>
+        <div class="preset-grid" role="group">
+          <button type="button" class="seg-btn" data-notice="21" aria-pressed="true">
+            <strong data-text="notice21">21 days</strong>
+            <small data-text="notice21Sub">Tenant periodic</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="28" aria-pressed="false">
+            <strong data-text="notice28">28 days</strong>
+            <small data-text="notice28Sub">Boarding / Legacy</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="42" aria-pressed="false">
+            <strong data-text="notice42">42 days</strong>
+            <small data-text="notice42Sub">Landlord ground</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="90" aria-pressed="false">
+            <strong data-text="notice90">90 days</strong>
+            <small data-text="notice90Sub">No-cause / Window</small>
+          </button>
+        </div>
+        <p id="noticeRuleHint" class="rule-hint"></p>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="deliveryLabel">Delivery method (RTA s 136 service time)</span>
+        <div class="preset-grid" role="group">
+          <button type="button" class="seg-btn" data-delivery="hand" aria-pressed="true">
+            <strong data-text="delivHand">Hand / Email &lt;5pm</strong>
+            <small data-text="delivHandSub">+0 working days</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="email_late" aria-pressed="false">
+            <strong data-text="delivEmailLate">Email ≥5pm</strong>
+            <small data-text="delivEmailLateSub">+1 working day</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="letterbox" aria-pressed="false">
+            <strong data-text="delivLetterbox">Letterbox / Door</strong>
+            <small data-text="delivLetterboxSub">+2 working days</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="post" aria-pressed="false">
+            <strong data-text="delivPost">Standard Post</strong>
+            <small data-text="delivPostSub">+4 working days</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="field date-field">
+          <label for="servedDate" class="label" data-text="servedDateLabel">Date notice given / sent</label>
+          <div class="date-input-wrap">
+            <input id="servedDate" type="date">
+            <button id="todayBtn" type="button" class="btn-today" data-text="todayBtn">Today</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdDeemed">Deemed received</span>
+          <strong id="deemedDateVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdStart">Notice Day 1</span>
+          <strong id="startDateVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdServiceDelay">Service delay</span>
+          <strong id="serviceDelayVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdTotal">Total from send</span>
+          <strong id="totalDaysVal" class="num accent-text" dir="ltr">—</strong>
+        </div>
+      </div>
+      <p id="blackoutNote" class="rule-hint" hidden data-text="blackoutNote"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-text="hhSectionTitle">Healthy Homes 5 Standards</h2>
+        <span id="hhProgressText" class="muted num"></span>
+      </div>
+
+      <div class="std-list">
+        <div class="std-row" data-std-row="heating">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><circle cx="11.5" cy="17.5" r="1.5"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdHeatingTitle">1. Heating</strong>
+                <span class="std-metric num">≥ 18°C</span>
+              </div>
+              <p data-text="stdHeatingDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="heating" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="heating" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="insulation">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 12v8h14v-8"/><path d="M8 14h8"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdInsulationTitle">2. Insulation</strong>
+                <span class="std-metric num">120mm / R1.3</span>
+              </div>
+              <p data-text="stdInsulationDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="insulation" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="insulation" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="ventilation">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 11h9"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdVentilationTitle">3. Ventilation</strong>
+                <span class="std-metric num">5% / Fans</span>
+              </div>
+              <p data-text="stdVentilationDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="ventilation" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="ventilation" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="moisture">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.3 6.2a7 7 0 1 1-10.6 0L12 2.7z"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdMoistureTitle">4. Moisture &amp; Drainage</strong>
+                <span class="std-metric num">Drain + Barrier</span>
+              </div>
+              <p data-text="stdMoistureDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="moisture" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="moisture" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="draught">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/><circle cx="13" cy="12" r="1"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdDraughtTitle">5. Draught Stopping</strong>
+                <span class="std-metric num">≤ 3mm</span>
+              </div>
+              <p data-text="stdDraughtDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="draught" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="draught" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share this tool</button>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Country &amp; Disclaimer (NZ)</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="constantsHeading">2025–2026 Official Legal Constants</h3>
+      <p data-text="constantsNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-healthy-homes&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A)-class New Zealand-specific app: UI supports English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "NZ Healthy Homes & Notice",
+    "regionBadge": "NZ Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Legal Basis",
+    "close": "Close",
+    "share": "Share this tool",
+    "shareCopied": "Link copied to clipboard.",
+    "shareFailed": "Copy failed. Please copy the address bar manually.",
+    "heroNoticeLabel": "Earliest termination date",
+    "heroNoticeSub": "{days}d notice + {service}d service ({total}d total)",
+    "heroHhLabel": "Healthy Homes check",
+    "heroHhSub": "{pass}/5 met · {fail} flagged · max fine NZ$7,200",
+    "hhStatusCompliant": "5/5 Compliant",
+    "hhStatusProgress": "Checking ({done}/5)",
+    "hhStatusIssue": "{fail} issue(s) flagged",
+    "noticeBadge21": "Tenant 21d",
+    "noticeBadge28": "Boarding / Legacy 28d",
+    "noticeBadge42": "Landlord 42d",
+    "noticeBadge90": "Landlord 90d",
+    "noticeSectionTitle": "Termination Notice Checker",
+    "noticePresetLabel": "Notice period (RTA 2025–2026)",
+    "notice21": "21 days",
+    "notice21Sub": "Tenant periodic",
+    "notice28": "28 days",
+    "notice28Sub": "Boarding / Legacy",
+    "notice42": "42 days",
+    "notice42Sub": "Landlord ground",
+    "notice90": "90 days",
+    "notice90Sub": "No-cause / Window",
+    "hint21": "Reinstated 30 Jan 2025: Tenant may end a periodic tenancy with 21 days' written notice (no reason needed).",
+    "hint28": "28-day reference: Landlord no-cause notice for a boarding house room, or legacy pre-30 Jan 2025 tenant periodic period.",
+    "hint42": "Landlord 42-day notice requires a valid statutory ground (owner/family principal residence, unconditional sale vacant possession, or stated employee housing).",
+    "hint90": "Reinstated 30 Jan 2025: Landlord may end a periodic tenancy with 90 days' no-cause notice. Also marks the 90–21d fixed-term non-renewal window.",
+    "deliveryLabel": "Delivery method (RTA s 136 service time)",
+    "delivHand": "Hand / Email <5pm",
+    "delivHandSub": "+0 working days",
+    "delivEmailLate": "Email ≥5pm",
+    "delivEmailLateSub": "+1 working day",
+    "delivLetterbox": "Letterbox / Door",
+    "delivLetterboxSub": "+2 working days",
+    "delivPost": "Standard Post",
+    "delivPostSub": "+4 working days",
+    "servedDateLabel": "Date notice given / sent",
+    "todayBtn": "Today",
+    "bdDeemed": "Deemed received",
+    "bdStart": "Notice Day 1",
+    "bdServiceDelay": "Service delay",
+    "bdServiceZero": "0 cal. days (same day)",
+    "bdServiceDays": "+{n} cal. days",
+    "bdTotal": "Total from send",
+    "bdTotalDays": "{n} cal. days",
+    "blackoutNote": "Service time skipped NZ weekend/holiday/24 Dec–3 Jan blackout. Regional Anniversary Days are not auto-excluded.",
+    "hhSectionTitle": "Healthy Homes 5 Standards",
+    "hhProgress": "{pass} met · {fail} flagged · {unknown} unchecked",
+    "btnPass": "Pass",
+    "btnIssue": "Issue",
+    "stdHeatingTitle": "1. Heating",
+    "stdHeatingDesc": "Fixed heater in main living room reaching ≥ 18°C (thermostat if electric; no unflued gas or open fires).",
+    "stdInsulationTitle": "2. Insulation",
+    "stdInsulationDesc": "Ceiling ≥ 120mm (or 2008 Code) and underfloor ≥ R1.3, dry and in reasonable condition.",
+    "stdVentilationTitle": "3. Ventilation",
+    "stdVentilationDesc": "Openable windows ≥ 5% of room floor area; external-vented kitchen (150mm) & bath (120mm) fans.",
+    "stdMoistureTitle": "4. Moisture & Drainage",
+    "stdMoistureDesc": "Functioning gutters, downpipes & drains; polythene ground moisture barrier in enclosed subfloor.",
+    "stdDraughtTitle": "5. Draught Stopping",
+    "stdDraughtDesc": "Block unreasonable gaps > 3mm ($2 coin rule) on doors, windows, floors & walls; close unused fireplaces.",
+    "copySummary": "Copy summary",
+    "reset": "Reset",
+    "copied": "Compliance & notice summary copied.",
+    "copyFallback": "Copy failed. Please select and copy from screen.",
+    "resetDone": "Checklist and notice settings reset.",
+    "undo": "Undo",
+    "disclaimerShort": "Local estimation reference only (New Zealand 2025–2026 constants) — not official legal, tenancy, or financial advice.",
+    "regionHeading": "Applicable Country & Disclaimer (NZ)",
+    "regionNotice": "Built strictly for New Zealand (NZ) residential tenancies under Tenancy Services rules. For local estimation reference only — not official legal, tenancy, or financial advice. Regional Anniversary Days vary by province and are not auto-excluded from working-day counts; always confirm exact dates with Tenancy Services.",
+    "constantsHeading": "2025–2026 Official Legal Constants",
+    "constantsNotice": "Healthy Homes Standards (100% rental compliance mandatory from 1 July 2025; breach penalty up to NZ$7,200) and Residential Tenancies Amendment Act 2024 (effective 30 Jan 2025: 21-day tenant notice, 42-day specific-ground notice, 90-day no-cause notice, 90–21d fixed-term window, and RTA s 136 working-day blackout 24 Dec–3 Jan).",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in new tab)",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "NZ Healthy Homes & Notice ({preset}d · {delivery})\nNotice sent: {served} -> Deemed received: {deemed} -> Earliest end: {end}\nHealthy Homes: {pass}/5 met, {fail} flagged ({details})"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+(function (root) {
+  const MAX_PENALTY_NZD = 7200;
+
+  const HEALTHY_HOMES_STANDARDS = Object.freeze([
+    { id: 'heating', key: 'stdHeating', metric: '≥ 18°C' },
+    { id: 'insulation', key: 'stdInsulation', metric: '120mm / R1.3' },
+    { id: 'ventilation', key: 'stdVentilation', metric: '5% / Fans' },
+    { id: 'moisture', key: 'stdMoisture', metric: 'Drain + Barrier' },
+    { id: 'draught', key: 'stdDraught', metric: 'Gaps ≤ 3mm' }
+  ]);
+
+  const NOTICE_PRESETS = Object.freeze({
+    '21': { days: 21, role: 'tenant', key: 'notice21' },
+    '28': { days: 28, role: 'boarding', key: 'notice28' },
+    '42': { days: 42, role: 'landlord', key: 'notice42' },
+    '90': { days: 90, role: 'landlord', key: 'notice90' }
+  });
+
+  const DELIVERY_METHODS = Object.freeze({
+    hand: { workingDays: 0, key: 'delivHand' },
+    email_late: { workingDays: 1, key: 'delivEmailLate' },
+    letterbox: { workingDays: 2, key: 'delivLetterbox' },
+    post: { workingDays: 4, key: 'delivPost' }
+  });
+
+  // Official NZ Matariki Friday dates (gazetted lunar calendar dates).
+  const MATARIKI_DATES = Object.freeze({
+    2024: '2024-06-28',
+    2025: '2025-06-20',
+    2026: '2026-07-10',
+    2027: '2027-06-25',
+    2028: '2028-07-14',
+    2029: '2029-07-06',
+    2030: '2030-06-21'
+  });
+
+  const DAY_MS = 86400000;
+
+  function parseIsoDate(iso) {
+    if (typeof iso !== 'string') return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    const ms = Date.UTC(y, mo - 1, d);
+    const check = new Date(ms);
+    if (check.getUTCFullYear() !== y || check.getUTCMonth() + 1 !== mo || check.getUTCDate() !== d) {
+      return null;
+    }
+    return { y, m: mo, d, ms };
+  }
+
+  function formatIsoDate(ms) {
+    const dt = new Date(ms);
+    const y = dt.getUTCFullYear();
+    const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(dt.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function addCalendarDays(iso, days) {
+    const p = parseIsoDate(iso);
+    if (!p) return null;
+    return formatIsoDate(p.ms + days * DAY_MS);
+  }
+
+  function diffCalendarDays(startIso, endIso) {
+    const a = parseIsoDate(startIso);
+    const b = parseIsoDate(endIso);
+    if (!a || !b) return 0;
+    return Math.round((b.ms - a.ms) / DAY_MS);
+  }
+
+  function easterSundayUtc(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return Date.UTC(year, month - 1, day);
+  }
+
+  function mondayise(year, month, day) {
+    const ms = Date.UTC(year, month - 1, day);
+    const dow = new Date(ms).getUTCDay();
+    if (dow === 6) return formatIsoDate(ms + 2 * DAY_MS);
+    if (dow === 0) return formatIsoDate(ms + DAY_MS);
+    return formatIsoDate(ms);
+  }
+
+  function nthMonday(year, month, nth) {
+    const firstMs = Date.UTC(year, month - 1, 1);
+    const firstDow = new Date(firstMs).getUTCDay();
+    const offset = (1 - firstDow + 7) % 7;
+    return formatIsoDate(firstMs + (offset + (nth - 1) * 7) * DAY_MS);
+  }
+
+  // Returns null if iso is a valid NZ statutory working day under RTA s 2,
+  // or a reason code ('weekend' | 'xmas-blackout' | 'public-holiday').
+  function nzNonWorkingReason(iso) {
+    const p = parseIsoDate(iso);
+    if (!p) return 'invalid';
+    const dow = new Date(p.ms).getUTCDay();
+    if (dow === 0 || dow === 6) return 'weekend';
+
+    // RTA s 2: 24 Dec to 3 Jan inclusive are excluded from working days.
+    if ((p.m === 12 && p.d >= 24) || (p.m === 1 && p.d <= 3)) {
+      return 'xmas-blackout';
+    }
+
+    const easterMs = easterSundayUtc(p.y);
+    const holidays = new Set([
+      mondayise(p.y, 2, 6),                      // Waitangi Day
+      formatIsoDate(easterMs - 2 * DAY_MS),      // Good Friday
+      formatIsoDate(easterMs + DAY_MS),          // Easter Monday
+      mondayise(p.y, 4, 25),                     // ANZAC Day
+      nthMonday(p.y, 6, 1),                      // King's Birthday
+      nthMonday(p.y, 10, 4)                      // Labour Day
+    ]);
+    if (MATARIKI_DATES[p.y]) holidays.add(MATARIKI_DATES[p.y]);
+
+    if (holidays.has(iso)) return 'public-holiday';
+    return null;
+  }
+
+  function isNzWorkingDay(iso) {
+    return nzNonWorkingReason(iso) === null;
+  }
+
+  function addNzWorkingDays(servedIso, count) {
+    const start = parseIsoDate(servedIso);
+    if (!start) return null;
+    if (count <= 0) {
+      return { date: formatIsoDate(start.ms), skippedDays: 0, skippedReasons: [] };
+    }
+    let curMs = start.ms;
+    let remaining = count;
+    let skippedDays = 0;
+    const reasonSet = new Set();
+    while (remaining > 0) {
+      curMs += DAY_MS;
+      const curIso = formatIsoDate(curMs);
+      const reason = nzNonWorkingReason(curIso);
+      if (reason === null) {
+        remaining--;
+      } else {
+        skippedDays++;
+        reasonSet.add(reason);
+      }
+    }
+    return {
+      date: formatIsoDate(curMs),
+      skippedDays,
+      skippedReasons: [...reasonSet]
+    };
+  }
+
+  function computeNoticeTimeline(options) {
+    const opts = options || {};
+    const parsed = parseIsoDate(opts.servedDate);
+    const noticeDays = Number(opts.noticeDays);
+    const deliveryKey = Object.hasOwn(DELIVERY_METHODS, opts.deliveryMethod) ? opts.deliveryMethod : 'hand';
+    const method = DELIVERY_METHODS[deliveryKey];
+    if (!parsed || !Number.isInteger(noticeDays) || noticeDays < 1 || noticeDays > 365) {
+      return { valid: false };
+    }
+    const servedIso = formatIsoDate(parsed.ms);
+    const service = addNzWorkingDays(servedIso, method.workingDays);
+    const deemedReceivedDate = service.date;
+    const noticeStartDate = addCalendarDays(deemedReceivedDate, 1);
+    const earliestEndDate = addCalendarDays(deemedReceivedDate, noticeDays);
+    const serviceCalendarDays = diffCalendarDays(servedIso, deemedReceivedDate);
+    const totalCalendarDays = diffCalendarDays(servedIso, earliestEndDate);
+
+    return {
+      valid: true,
+      servedDate: servedIso,
+      noticeDays,
+      deliveryMethod: deliveryKey,
+      workingDaysRequired: method.workingDays,
+      deemedReceivedDate,
+      noticeStartDate,
+      earliestEndDate,
+      serviceCalendarDays,
+      totalCalendarDays,
+      skippedDays: service.skippedDays,
+      skippedReasons: service.skippedReasons
+    };
+  }
+
+  function computeFixedTermWindow(fixedEndIso) {
+    const parsed = parseIsoDate(fixedEndIso);
+    if (!parsed) return null;
+    const endIso = formatIsoDate(parsed.ms);
+    return {
+      fixedEndDate: endIso,
+      earliestNoticeDate: addCalendarDays(endIso, -90),
+      latestNoticeDate: addCalendarDays(endIso, -21)
+    };
+  }
+
+  function evaluateHealthyHomes(checks) {
+    const state = checks || {};
+    let passCount = 0;
+    let failCount = 0;
+    let unknownCount = 0;
+    const missingIds = [];
+    for (const std of HEALTHY_HOMES_STANDARDS) {
+      const val = state[std.id];
+      if (val === 'pass') passCount++;
+      else if (val === 'fail') {
+        failCount++;
+        missingIds.push(std.id);
+      } else {
+        unknownCount++;
+      }
+    }
+    const status = failCount > 0 ? 'noncompliant' : passCount === HEALTHY_HOMES_STANDARDS.length ? 'compliant' : 'inprogress';
+    return {
+      passCount,
+      failCount,
+      unknownCount,
+      total: HEALTHY_HOMES_STANDARDS.length,
+      status,
+      maxPenaltyNzd: MAX_PENALTY_NZD,
+      missingIds
+    };
+  }
+
+  const api = {
+    MAX_PENALTY_NZD,
+    HEALTHY_HOMES_STANDARDS,
+    NOTICE_PRESETS,
+    DELIVERY_METHODS,
+    MATARIKI_DATES,
+    parseIsoDate,
+    formatIsoDate,
+    addCalendarDays,
+    diffCalendarDays,
+    nzNonWorkingReason,
+    isNzWorkingDay,
+    addNzWorkingDays,
+    computeNoticeTimeline,
+    computeFixedTermWindow,
+    evaluateHealthyHomes
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.NzHomesCalc = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'nz-healthy-homes.language';
+const stateStorageKey = 'nz-healthy-homes.state';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const calcApi = typeof NzHomesCalc !== 'undefined' ? NzHomesCalc : null;
+
+function todayLocalIso() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function defaultState() {
+  return {
+    noticeDays: '21',
+    deliveryMethod: 'hand',
+    servedDate: todayLocalIso(),
+    checks: {
+      heating: 'unknown',
+      insulation: 'unknown',
+      ventilation: 'unknown',
+      moisture: 'unknown',
+      draught: 'unknown'
+    }
+  };
+}
+
+let state = loadState();
+let lastUndoState = null;
+let toastTimer = 0;
+
+function sanitizeState(raw) {
+  const base = defaultState();
+  if (!raw || typeof raw !== 'object') return base;
+  if (['21', '28', '42', '90'].includes(String(raw.noticeDays))) {
+    base.noticeDays = String(raw.noticeDays);
+  }
+  if (['hand', 'email_late', 'letterbox', 'post'].includes(raw.deliveryMethod)) {
+    base.deliveryMethod = raw.deliveryMethod;
+  }
+  if (calcApi && calcApi.parseIsoDate(raw.servedDate)) {
+    base.servedDate = raw.servedDate;
+  }
+  if (raw.checks && typeof raw.checks === 'object') {
+    for (const key of Object.keys(base.checks)) {
+      if (['pass', 'fail', 'unknown'].includes(raw.checks[key])) {
+        base.checks[key] = raw.checks[key];
+      }
+    }
+  }
+  return base;
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(stateStorageKey);
+    if (!raw) return defaultState();
+    return sanitizeState(JSON.parse(raw));
+  } catch {
+    return defaultState();
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(stateStorageKey, JSON.stringify(state));
+  } catch { /* ignore private mode or quota errors */ }
+}
+
+function showToast(message, options) {
+  const opts = options || {};
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (typeof opts.onUndo === 'function') {
+    undoBtn.hidden = false;
+    toast.classList.add('has-action');
+    undoBtn.onclick = () => {
+      opts.onUndo();
+      hideToast();
+    };
+  } else {
+    undoBtn.hidden = true;
+    toast.classList.remove('has-action');
+    undoBtn.onclick = null;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, opts.durationMs || 2200);
+}
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  toast.classList.remove('show', 'has-action');
+  undoBtn.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem(langStorageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function weekdayShort(iso) {
+  const p = calcApi ? calcApi.parseIsoDate(iso) : null;
+  if (!p) return '';
+  const names = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  return names[new Date(p.ms).getUTCDay()];
+}
+
+function formatDateWithDay(iso) {
+  if (!iso) return '—';
+  const dow = weekdayShort(iso);
+  return dow ? `${iso} (${dow})` : iso;
+}
+
+function render() {
+  const code = currentLang();
+  const t = messages[code];
+
+  for (const btn of document.querySelectorAll('[data-notice]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.notice === state.noticeDays));
+  }
+  for (const btn of document.querySelectorAll('[data-delivery]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.delivery === state.deliveryMethod));
+  }
+  el('servedDate').value = state.servedDate;
+  el('noticeRuleHint').textContent = t['hint' + state.noticeDays] || '';
+
+  const noticeBadge = el('noticeBadge');
+  noticeBadge.textContent = t['noticeBadge' + state.noticeDays] || `${state.noticeDays}d`;
+
+  const timeline = calcApi
+    ? calcApi.computeNoticeTimeline({
+        servedDate: state.servedDate,
+        noticeDays: Number(state.noticeDays),
+        deliveryMethod: state.deliveryMethod
+      })
+    : { valid: false };
+
+  if (timeline.valid) {
+    el('endDateValue').textContent = formatDateWithDay(timeline.earliestEndDate);
+    el('noticeSub').textContent = t.heroNoticeSub
+      .replace('{days}', String(timeline.noticeDays))
+      .replace('{service}', String(timeline.serviceCalendarDays))
+      .replace('{total}', String(timeline.totalCalendarDays));
+    el('deemedDateVal').textContent = formatDateWithDay(timeline.deemedReceivedDate);
+    el('startDateVal').textContent = formatDateWithDay(timeline.noticeStartDate);
+    el('serviceDelayVal').textContent = timeline.serviceCalendarDays === 0
+      ? t.bdServiceZero
+      : t.bdServiceDays.replace('{n}', String(timeline.serviceCalendarDays));
+    el('totalDaysVal').textContent = t.bdTotalDays.replace('{n}', String(timeline.totalCalendarDays));
+    el('blackoutNote').hidden = timeline.skippedDays === 0;
+  } else {
+    el('endDateValue').textContent = '—';
+    el('noticeSub').textContent = '';
+    el('deemedDateVal').textContent = '—';
+    el('startDateVal').textContent = '—';
+    el('serviceDelayVal').textContent = '—';
+    el('totalDaysVal').textContent = '—';
+    el('blackoutNote').hidden = true;
+  }
+
+  for (const row of document.querySelectorAll('[data-std-row]')) {
+    const std = row.dataset.stdRow;
+    const val = state.checks[std] || 'unknown';
+    row.dataset.state = val;
+    for (const btn of row.querySelectorAll('[data-std]')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.val === val));
+    }
+  }
+
+  const hh = calcApi ? calcApi.evaluateHealthyHomes(state.checks) : {
+    passCount: 0, failCount: 0, unknownCount: 5, total: 5, status: 'inprogress', missingIds: []
+  };
+  el('hhScoreValue').textContent = `${hh.passCount} / ${hh.total}`;
+  el('hhSub').textContent = t.heroHhSub
+    .replace('{pass}', String(hh.passCount))
+    .replace('{fail}', String(hh.failCount));
+  el('hhProgressText').textContent = t.hhProgress
+    .replace('{pass}', String(hh.passCount))
+    .replace('{fail}', String(hh.failCount))
+    .replace('{unknown}', String(hh.unknownCount));
+
+  const hhBadge = el('hhBadge');
+  if (hh.status === 'compliant') {
+    hhBadge.dataset.status = 'compliant';
+    hhBadge.textContent = t.hhStatusCompliant;
+  } else if (hh.status === 'noncompliant') {
+    hhBadge.dataset.status = 'issue';
+    hhBadge.textContent = t.hhStatusIssue.replace('{fail}', String(hh.failCount));
+  } else {
+    hhBadge.dataset.status = 'progress';
+    hhBadge.textContent = t.hhStatusProgress.replace('{done}', String(hh.passCount + hh.failCount));
+  }
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    node.textContent = t[node.dataset.text];
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'nz-healthy-homes', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem(langStorageKey, choice);
+    else localStorage.removeItem(langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => {
+  if (!choice) translate();
+});
+
+el('help').onclick = () => dialog.showModal();
+
+for (const btn of document.querySelectorAll('[data-notice]')) {
+  btn.onclick = () => {
+    state.noticeDays = btn.dataset.notice;
+    saveState();
+    render();
+  };
+}
+
+for (const btn of document.querySelectorAll('[data-delivery]')) {
+  btn.onclick = () => {
+    state.deliveryMethod = btn.dataset.delivery;
+    saveState();
+    render();
+  };
+}
+
+el('servedDate').onchange = () => {
+  const val = el('servedDate').value;
+  if (calcApi && calcApi.parseIsoDate(val)) {
+    state.servedDate = val;
+    saveState();
+    render();
+  }
+};
+
+el('todayBtn').onclick = () => {
+  state.servedDate = todayLocalIso();
+  saveState();
+  render();
+};
+
+for (const btn of document.querySelectorAll('[data-std]')) {
+  btn.onclick = () => {
+    const std = btn.dataset.std;
+    const val = btn.dataset.val;
+    state.checks[std] = state.checks[std] === val ? 'unknown' : val;
+    saveState();
+    render();
+  };
+}
+
+async function copyText(text, successMsg, failMsg) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    showToast(ok ? successMsg : failMsg);
+  } catch {
+    showToast(failMsg);
+  }
+}
+
+el('copySummary').onclick = () => {
+  const t = messages[currentLang()];
+  const timeline = calcApi
+    ? calcApi.computeNoticeTimeline({
+        servedDate: state.servedDate,
+        noticeDays: Number(state.noticeDays),
+        deliveryMethod: state.deliveryMethod
+      })
+    : { valid: false };
+  const hh = calcApi ? calcApi.evaluateHealthyHomes(state.checks) : { passCount: 0, failCount: 0, missingIds: [] };
+  const delivText = t['deliv' + state.deliveryMethod[0].toUpperCase() + state.deliveryMethod.slice(1).replace('_l', 'L')] || state.deliveryMethod;
+  const details = hh.missingIds.length ? hh.missingIds.join(', ') : 'none flagged';
+  const summary = t.summaryTemplate
+    .replace('{preset}', state.noticeDays)
+    .replace('{delivery}', delivText)
+    .replace('{served}', timeline.valid ? timeline.servedDate : state.servedDate)
+    .replace('{deemed}', timeline.valid ? timeline.deemedReceivedDate : '—')
+    .replace('{end}', timeline.valid ? timeline.earliestEndDate : '—')
+    .replace('{pass}', String(hh.passCount))
+    .replace('{fail}', String(hh.failCount))
+    .replace('{details}', details);
+  copyText(summary, t.copied, t.copyFallback);
+};
+
+el('resetBtn').onclick = () => {
+  const t = messages[currentLang()];
+  lastUndoState = JSON.parse(JSON.stringify(state));
+  state = defaultState();
+  saveState();
+  render();
+  showToast(t.resetDone, {
+    durationMs: 4000,
+    onUndo: () => {
+      if (!lastUndoState) return;
+      state = sanitizeState(lastUndoState);
+      lastUndoState = null;
+      saveState();
+      render();
+    }
+  });
+};
+
+const shareBtn = el('share');
+if (shareBtn) {
+  shareBtn.onclick = async () => {
+    const t = messages[currentLang()];
+    const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+    const title = document.title;
+    const summary = url ? `${title} — ${url}` : title;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share(url ? { title, text: title, url } : { title, text: title });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    await copyText(summary, t.shareCopied, t.shareFailed);
+  };
+}
+
+translate();
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="NZ Healthy Homes & Notice — offline checklist for New Zealand Tenancy Services 5 Healthy Homes standards and 21/28/42/90-day termination notice date checker.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NZ Healthy Homes & Notice">
+  <meta property="og:description" content="Check New Zealand Healthy Homes 5 standards (18°C, insulation, ventilation, moisture, draughts) and 21/28/42/90-day termination notice dates offline.">
+  <title>NZ Healthy Homes &amp; Notice</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle" data-text="appTitle">NZ Healthy Homes &amp; Notice</strong>
+          <span class="region-badge" data-text="regionBadge">NZ Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-split">
+        <div class="hero-pane">
+          <div class="hero-head">
+            <span class="label" data-text="heroNoticeLabel">Earliest termination date</span>
+            <span id="noticeBadge" class="status-pill" data-status="neutral">Tenant 21d</span>
+          </div>
+          <output id="endDateValue" class="hero-num" dir="ltr">—</output>
+          <span id="noticeSub" class="sub-metric num"></span>
+        </div>
+        <div class="hero-pane hero-pane-sep">
+          <div class="hero-head">
+            <span class="label" data-text="heroHhLabel">Healthy Homes check</span>
+            <span id="hhBadge" class="status-pill" data-status="progress">Checking (0/5)</span>
+          </div>
+          <output id="hhScoreValue" class="hero-num" dir="ltr">0 / 5</output>
+          <span id="hhSub" class="sub-metric num"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-text="noticeSectionTitle">Termination Notice Checker</h2>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="noticePresetLabel">Notice period (RTA 2025–2026)</span>
+        <div class="preset-grid" role="group">
+          <button type="button" class="seg-btn" data-notice="21" aria-pressed="true">
+            <strong data-text="notice21">21 days</strong>
+            <small data-text="notice21Sub">Tenant periodic</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="28" aria-pressed="false">
+            <strong data-text="notice28">28 days</strong>
+            <small data-text="notice28Sub">Boarding / Legacy</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="42" aria-pressed="false">
+            <strong data-text="notice42">42 days</strong>
+            <small data-text="notice42Sub">Landlord ground</small>
+          </button>
+          <button type="button" class="seg-btn" data-notice="90" aria-pressed="false">
+            <strong data-text="notice90">90 days</strong>
+            <small data-text="notice90Sub">No-cause / Window</small>
+          </button>
+        </div>
+        <p id="noticeRuleHint" class="rule-hint"></p>
+      </div>
+
+      <div class="field">
+        <span class="label" data-text="deliveryLabel">Delivery method (RTA s 136 service time)</span>
+        <div class="preset-grid" role="group">
+          <button type="button" class="seg-btn" data-delivery="hand" aria-pressed="true">
+            <strong data-text="delivHand">Hand / Email &lt;5pm</strong>
+            <small data-text="delivHandSub">+0 working days</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="email_late" aria-pressed="false">
+            <strong data-text="delivEmailLate">Email ≥5pm</strong>
+            <small data-text="delivEmailLateSub">+1 working day</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="letterbox" aria-pressed="false">
+            <strong data-text="delivLetterbox">Letterbox / Door</strong>
+            <small data-text="delivLetterboxSub">+2 working days</small>
+          </button>
+          <button type="button" class="seg-btn" data-delivery="post" aria-pressed="false">
+            <strong data-text="delivPost">Standard Post</strong>
+            <small data-text="delivPostSub">+4 working days</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="date-row">
+        <div class="field date-field">
+          <label for="servedDate" class="label" data-text="servedDateLabel">Date notice given / sent</label>
+          <div class="date-input-wrap">
+            <input id="servedDate" type="date">
+            <button id="todayBtn" type="button" class="btn-today" data-text="todayBtn">Today</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdDeemed">Deemed received</span>
+          <strong id="deemedDateVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdStart">Notice Day 1</span>
+          <strong id="startDateVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdServiceDelay">Service delay</span>
+          <strong id="serviceDelayVal" class="num" dir="ltr">—</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdTotal">Total from send</span>
+          <strong id="totalDaysVal" class="num accent-text" dir="ltr">—</strong>
+        </div>
+      </div>
+      <p id="blackoutNote" class="rule-hint" hidden data-text="blackoutNote"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2 class="section-title" data-text="hhSectionTitle">Healthy Homes 5 Standards</h2>
+        <span id="hhProgressText" class="muted num"></span>
+      </div>
+
+      <div class="std-list">
+        <div class="std-row" data-std-row="heating">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><circle cx="11.5" cy="17.5" r="1.5"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdHeatingTitle">1. Heating</strong>
+                <span class="std-metric num">≥ 18°C</span>
+              </div>
+              <p data-text="stdHeatingDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="heating" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="heating" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="insulation">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 12v8h14v-8"/><path d="M8 14h8"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdInsulationTitle">2. Insulation</strong>
+                <span class="std-metric num">120mm / R1.3</span>
+              </div>
+              <p data-text="stdInsulationDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="insulation" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="insulation" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="ventilation">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 11h9"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdVentilationTitle">3. Ventilation</strong>
+                <span class="std-metric num">5% / Fans</span>
+              </div>
+              <p data-text="stdVentilationDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="ventilation" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="ventilation" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="moisture">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.3 6.2a7 7 0 1 1-10.6 0L12 2.7z"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdMoistureTitle">4. Moisture &amp; Drainage</strong>
+                <span class="std-metric num">Drain + Barrier</span>
+              </div>
+              <p data-text="stdMoistureDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="moisture" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="moisture" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+
+        <div class="std-row" data-std-row="draught">
+          <div class="std-info">
+            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/><circle cx="13" cy="12" r="1"/></svg>
+            <div class="std-copy">
+              <div class="std-title-line">
+                <strong data-text="stdDraughtTitle">5. Draught Stopping</strong>
+                <span class="std-metric num">≤ 3mm</span>
+              </div>
+              <p data-text="stdDraughtDesc"></p>
+            </div>
+          </div>
+          <div class="std-actions" role="group">
+            <button type="button" class="std-btn" data-std="draught" data-val="pass" data-text="btnPass">Pass</button>
+            <button type="button" class="std-btn" data-std="draught" data-val="fail" data-text="btnIssue">Issue</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share this tool</button>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Country &amp; Disclaimer (NZ)</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="constantsHeading">2025–2026 Official Legal Constants</h3>
+      <p data-text="constantsNotice"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="nz-healthy-homes.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-healthy-homes&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>
