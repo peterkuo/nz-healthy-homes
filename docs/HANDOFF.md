@@ -45,3 +45,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs nz-healthy-homes
 ## 已知限制與下一步
 - 紐西蘭各省週年紀念日（Regional Anniversary Days）因地區而異未自動排除，已於畫面提示與「？」說明頁標註。
 - 下一步由 GH 發布員統一建倉推送與啟用 Pages；日後轉正移除 `Beta` 標記前，需依 `PERSONA-QA.md` 執行 5 角色黑盒假人驗貨並補齊全 18 語系 UI（若轉正規則維持全 18 語系）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T00:01:10.551Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/nz-healthy-homes（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/nz-healthy-homes/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs nz-healthy-homes --sync --queue` 投遞至 `webApps` 待合批收錄。
