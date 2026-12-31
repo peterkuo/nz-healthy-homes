@@ -1,0 +1,1426 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "nz-healthy-homes",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000",
+        null
+      ],
+      "min": "0",
+      "max": "100000",
+      "extra": [
+        [
+          "0",
+          0
+        ],
+        [
+          "2.9",
+          290
+        ],
+        [
+          "2.89",
+          289
+        ],
+        [
+          "3.3",
+          330
+        ],
+        [
+          "1.3",
+          130
+        ],
+        [
+          "-1",
+          null
+        ],
+        [
+          "2.899",
+          null
+        ]
+      ],
+      "basis": "NZ-HHS-RVALUE: Strict non-negative hundredths-precision R-value parser (0..20.00, ungrouped, unsigned, max 2 decimals)"
+    },
+    "fields": {
+      "hasFixedHeater18CField": {
+        "field": "hasFixedHeater18C",
+        "outputId": "passHeating",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "false",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "1",
+            null
+          ]
+        ],
+        "basis": "Fixed non-portable heater >= 18C boolean enum (true / false)"
+      },
+      "climateZoneField": {
+        "field": "climateZone",
+        "outputId": "reqCeilingRHundredths",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "zone3",
+          330
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "zone1",
+            null
+          ],
+          [
+            "zone4",
+            null
+          ]
+        ],
+        "basis": "NZ Climate Zone enum (zone1_2 -> R2.9, zone3 -> R3.3)"
+      },
+      "ceilingRValueField": {
+        "field": "ceilingRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "2.89",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.1",
+            null
+          ],
+          [
+            "20.01",
+            null
+          ],
+          [
+            "2.899",
+            null
+          ]
+        ],
+        "basis": "Ceiling insulation R-value (0..20.00, max 2 decimals)"
+      },
+      "underfloorRValueField": {
+        "field": "underfloorRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "1.29",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "20.01",
+            null
+          ],
+          [
+            "1.299",
+            null
+          ]
+        ],
+        "basis": "Underfloor insulation R-value (0..20.00, >= 1.30 required)"
+      },
+      "openableWindowPctField": {
+        "field": "openableWindowPct",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "4.99",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "100.01",
+            null
+          ],
+          [
+            "5.001",
+            null
+          ]
+        ],
+        "basis": "Openable window area % of floor area (0..100.00, >= 5.00% required)"
+      },
+      "hasExtractorFansField": {
+        "field": "hasExtractorFans",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "false",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "no",
+            null
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "basis": "Outdoor-vented kitchen/bathroom extractor fans enum (true / false)"
+      },
+      "hasDrainageField": {
+        "field": "hasDrainageAndMoistureBarrier",
+        "outputId": "passMoisture",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "false",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "yes",
+            null
+          ],
+          [
+            "0",
+            null
+          ]
+        ],
+        "basis": "Stormwater drainage and ground moisture barrier enum (true / false)"
+      },
+      "maxDraughtGapMmField": {
+        "field": "maxDraughtGapMm",
+        "outputId": "passDraught",
+        "evaluationDate": "2026-06-01",
+        "valid": [
+          "3.01",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.5",
+            null
+          ],
+          [
+            "100.01",
+            null
+          ],
+          [
+            "3.001",
+            null
+          ]
+        ],
+        "basis": "Maximum unreasonable draught gap in mm (0..100.00, <= 3.00 mm required)"
+      }
+    },
+    "boundaries": {
+      "zone12CeilingRCliff": {
+        "field": "ceilingRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "2.89",
+          false
+        ],
+        "at": [
+          "2.9",
+          true
+        ],
+        "after": [
+          "2.91",
+          true
+        ],
+        "basis": "Zone 1-2 ceiling insulation minimum R2.90: 2.89 fails, 2.90 passes"
+      },
+      "underfloorRCliff": {
+        "field": "underfloorRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "1.29",
+          false
+        ],
+        "at": [
+          "1.3",
+          true
+        ],
+        "after": [
+          "1.31",
+          true
+        ],
+        "basis": "Underfloor insulation minimum R1.30: 1.29 fails, 1.30 passes"
+      },
+      "openableWindowPctCliff": {
+        "field": "openableWindowPct",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "4.99",
+          false
+        ],
+        "at": [
+          "5",
+          true
+        ],
+        "after": [
+          "5.01",
+          true
+        ],
+        "basis": "Habitable room openable window minimum 5.00%: 4.99% fails, 5.00% passes"
+      },
+      "draughtGapMmCliff": {
+        "field": "maxDraughtGapMm",
+        "outputId": "passDraught",
+        "evaluationDate": "2026-06-01",
+        "before": [
+          "2.99",
+          true
+        ],
+        "at": [
+          "3",
+          true
+        ],
+        "after": [
+          "3.01",
+          false
+        ],
+        "basis": "Draught stopping maximum 3.00mm gap: 3.00mm passes, 3.01mm fails"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "O01",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 0,
+        "underfloorShortfallHundredths": 0,
+        "windowShortfallHundredths": 0,
+        "draughtExcessHundredths": 0,
+        "passHeating": true,
+        "passInsulation": true,
+        "passVentilation": true,
+        "passMoisture": true,
+        "passDraught": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: Zone 3 all 5 pillars met (R3.3/R1.3, 5%, 2mm) — Zone 3 req R3.3 met, all 5 pillars pass -> compliant, NZD 0"
+      ]
+    },
+    {
+      "id": "O02",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "false",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "passHeating": false,
+        "passInsulation": true,
+        "passVentilation": true,
+        "passMoisture": true,
+        "passDraught": true,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: Portable heater only (heating fails) — No fixed 18C heater -> heating fails, 4/5 -> non-compliant, NZD 7,200"
+      ]
+    },
+    {
+      "id": "O03",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "2.9",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 40,
+        "underfloorShortfallHundredths": 0,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: Zone 3 ceiling R2.9 < R3.3 (insulation fails) — Zone 3 requires R3.30; R2.90 is 0.40 short -> insulation fails"
+      ]
+    },
+    {
+      "id": "O04",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "4",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 100,
+        "passVentilation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4: Openable window 4% < 5% (ventilation fails) — 4.00% < 5.00% required -> 1.00% short, ventilation fails"
+      ]
+    },
+    {
+      "id": "O05",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "5"
+      },
+      "expected": {
+        "draughtExcessHundredths": 200,
+        "passDraught": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: Draught gap 5mm > 3mm (draught fails) — 5.00mm > 3.00mm cap -> 2.00mm excess, draught stopping fails"
+      ]
+    },
+    {
+      "id": "O06",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "ceilingShortfallHundredths": 0,
+        "underfloorShortfallHundredths": 0,
+        "windowShortfallHundredths": 0,
+        "draughtExcessHundredths": 0,
+        "passHeating": true,
+        "passInsulation": true,
+        "passVentilation": true,
+        "passMoisture": true,
+        "passDraught": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Default Zone 1-2 compliant (R3.3/R1.3, 5%, 2mm) — Zone 1-2 req R2.90; R3.30 exceeds threshold -> all 5 pass"
+      ]
+    },
+    {
+      "id": "O07",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "2.89",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "ceilingShortfallHundredths": 1,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 1-2 ceiling R2.89 (0.01 short -> fail) — 2.89 < 2.90 -> shortfall 0.01, fails"
+      ]
+    },
+    {
+      "id": "O08",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "2.9",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "ceilingShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 1-2 ceiling exact R2.90 (pass) — Exact R2.90 in Zone 1-2 passes"
+      ]
+    },
+    {
+      "id": "O09",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "2.91",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "ceilingShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 1-2 ceiling R2.91 (pass) — 2.91 > 2.90 -> passes"
+      ]
+    },
+    {
+      "id": "O10",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "3.29",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 1,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 3 ceiling R3.29 (0.01 short -> fail) — 3.29 < 3.30 -> shortfall 0.01, fails"
+      ]
+    },
+    {
+      "id": "O11",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "3.30",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 3 ceiling exact R3.30 (pass) — Exact R3.30 in Zone 3 passes"
+      ]
+    },
+    {
+      "id": "O12",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "3.31",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Zone 3 ceiling R3.31 (pass) — 3.31 > 3.30 -> passes"
+      ]
+    },
+    {
+      "id": "O13",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "0",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "ceilingShortfallHundredths": 290,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Zone 1-2 zero ceiling R0.00 (2.90 short) — Uninsulated ceiling in Zone 1-2 -> 2.90 shortfall"
+      ]
+    },
+    {
+      "id": "O14",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "0",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 330,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Zone 3 zero ceiling R0.00 (3.30 short) — Uninsulated ceiling in Zone 3 -> 3.30 shortfall"
+      ]
+    },
+    {
+      "id": "O15",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.29",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "underfloorShortfallHundredths": 1,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Underfloor R1.29 (0.01 short -> fail) — 1.29 < 1.30 -> underfloor fails"
+      ]
+    },
+    {
+      "id": "O16",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.30",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "underfloorShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Underfloor exact R1.30 (pass) — Exact R1.30 passes"
+      ]
+    },
+    {
+      "id": "O17",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.31",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "underfloorShortfallHundredths": 0,
+        "passInsulation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Underfloor R1.31 (pass) — 1.31 > 1.30 passes"
+      ]
+    },
+    {
+      "id": "O18",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "6",
+        "underfloorRValue": "0",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "ceilingShortfallHundredths": 0,
+        "underfloorShortfallHundredths": 130,
+        "passInsulation": false,
+        "passedPillars": 4,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Underfloor zero R0.00 with high ceiling R6.0 (insulation still fails) — Both ceiling AND underfloor must meet minimums"
+      ]
+    },
+    {
+      "id": "O19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "4.99",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 1,
+        "passVentilation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Openable window 4.99% (0.01% short -> fail) — 4.99% < 5.00% fails"
+      ]
+    },
+    {
+      "id": "O20",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5.00",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 0,
+        "passVentilation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Openable window exact 5.00% (pass) — Exact 5.00% with extractor fans passes"
+      ]
+    },
+    {
+      "id": "O21",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5.01",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 0,
+        "passVentilation": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Openable window 5.01% (pass) — 5.01% passes"
+      ]
+    },
+    {
+      "id": "O22",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "0",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 500,
+        "passVentilation": false,
+        "passedPillars": 4,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Openable window 0% (5.00% short -> fail) — 0% openable window fails"
+      ]
+    },
+    {
+      "id": "O23",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "10",
+        "hasExtractorFans": "false",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "windowShortfallHundredths": 0,
+        "passVentilation": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Openable window 10% but NO extractor fans (ventilation fails) — Extractor fans mandatory in kitchens and bathrooms"
+      ]
+    },
+    {
+      "id": "O24",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "false",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "passMoisture": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Moisture & drainage barrier missing (moisture fails) — Missing drainage/moisture barrier fails pillar 4"
+      ]
+    },
+    {
+      "id": "O25",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2.99"
+      },
+      "expected": {
+        "draughtExcessHundredths": 0,
+        "passDraught": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Draught gap 2.99mm (pass) — 2.99mm <= 3.00mm passes"
+      ]
+    },
+    {
+      "id": "O26",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "3"
+      },
+      "expected": {
+        "draughtExcessHundredths": 0,
+        "passDraught": true,
+        "passedPillars": 5,
+        "failedPillars": 0,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Draught gap exact 3.00mm (pass) — Exact 3.00mm passes"
+      ]
+    },
+    {
+      "id": "O27",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "3.01"
+      },
+      "expected": {
+        "draughtExcessHundredths": 1,
+        "passDraught": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Draught gap 3.01mm (0.01mm excess -> fail) — 3.01mm > 3.00mm fails"
+      ]
+    },
+    {
+      "id": "O28",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "3.1"
+      },
+      "expected": {
+        "draughtExcessHundredths": 10,
+        "passDraught": false,
+        "passedPillars": 4,
+        "failedPillars": 1,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "CLIFF Draught gap 3.1mm (0.10mm excess -> fail) — 3.10mm > 3.00mm fails"
+      ]
+    },
+    {
+      "id": "O29",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "0"
+      },
+      "expected": {
+        "draughtExcessHundredths": 0,
+        "passDraught": true,
+        "passedPillars": 5,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "Zero draught gap 0mm (pass) — 0.00mm draught gap passes"
+      ]
+    },
+    {
+      "id": "O30",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "false",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "4.5"
+      },
+      "expected": {
+        "draughtExcessHundredths": 150,
+        "passHeating": false,
+        "passDraught": false,
+        "passedPillars": 3,
+        "failedPillars": 2,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "2 pillars fail (heating + draught 4.5mm -> 3/5) — 3 pass, 2 fail -> non-compliant"
+      ]
+    },
+    {
+      "id": "O31",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "2.5",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "3",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "false",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 80,
+        "windowShortfallHundredths": 200,
+        "passInsulation": false,
+        "passVentilation": false,
+        "passMoisture": false,
+        "passedPillars": 2,
+        "failedPillars": 3,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "3 pillars fail (Zone 3 R2.5 + window 3% + moisture -> 2/5) — 2 pass, 3 fail -> non-compliant"
+      ]
+    },
+    {
+      "id": "O32",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-06-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "false",
+        "climateZone": "zone3",
+        "ceilingRValue": "1.5",
+        "underfloorRValue": "0.5",
+        "openableWindowPct": "2.5",
+        "hasExtractorFans": "false",
+        "hasDrainageAndMoistureBarrier": "false",
+        "maxDraughtGapMm": "8"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "ceilingShortfallHundredths": 180,
+        "underfloorShortfallHundredths": 80,
+        "windowShortfallHundredths": 250,
+        "draughtExcessHundredths": 500,
+        "passHeating": false,
+        "passInsulation": false,
+        "passVentilation": false,
+        "passMoisture": false,
+        "passDraught": false,
+        "passedPillars": 0,
+        "failedPillars": 5,
+        "overallCompliant": false,
+        "maxPenaltyExposureNzd": 7200
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "All 5 pillars fail (0/5 -> NZD 7,200 exposure) — All 5 pillars fail -> 0/5, NZD 7,200 exposure"
+      ]
+    },
+    {
+      "id": "O33",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2025-07-01",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone3",
+        "ceilingRValue": "3.3",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "2"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 330,
+        "passedPillars": 5,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "WINDOW START 2025-07-01: Mandatory private compliance active — Full private rental compliance mandatory from 2025-07-01"
+      ]
+    },
+    {
+      "id": "O34",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "evaluationDate": "2026-12-31",
+      "ruleVersion": "nz-healthy-homes-2025-2026",
+      "input": {
+        "hasFixedHeater18C": "true",
+        "climateZone": "zone1_2",
+        "ceilingRValue": "2.9",
+        "underfloorRValue": "1.3",
+        "openableWindowPct": "5",
+        "hasExtractorFans": "true",
+        "hasDrainageAndMoistureBarrier": "true",
+        "maxDraughtGapMm": "3"
+      },
+      "expected": {
+        "reqCeilingRHundredths": 290,
+        "passedPillars": 5,
+        "overallCompliant": true,
+        "maxPenaltyExposureNzd": 0
+      },
+      "sourceRefs": [
+        "https://www.tenancy.govt.nz/healthy-homes/"
+      ],
+      "derivation": [
+        "WINDOW END 2026-12-31: Active law window end — Active law window end 2026-12-31"
+      ]
+    }
+  ]
+}

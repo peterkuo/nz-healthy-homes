@@ -1,11 +1,11 @@
 // Preview is local. Publication separately verifies the live remote before pushing.
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
-import { buildOffline } from './offline.mjs';
+import {execFileSync} from 'node:child_process';
+import {existsSync, readFileSync, writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {buildOffline} from './offline.mjs';
 
-const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: 'pipe', windowsHide: true }).trim();
-const read = file => readFileSync(file, 'utf8').replaceAll('\r\n', '\n');
+const git = (...args) => execFileSync('git', args, {encoding:'utf8', stdio:'pipe', windowsHide:true}).trim();
+const read = file => readFileSync(file,'utf8').replaceAll('\r\n','\n');
 const source = 'version.js';
 
 function versionOf(text) {
@@ -24,26 +24,34 @@ export function preparePreview() {
   const current = versionOf(content);
   let previous = null;
   if (existsSync('.git')) {
-    const remote = git('branch', '-r', '--list', 'origin/main', '--format=%(objectname)');
+    const remote = git('branch','-r','--list','origin/main','--format=%(objectname)');
     if (remote) {
-      git('merge-base', '--is-ancestor', remote, 'HEAD');
-      if (remote === git('rev-parse', 'HEAD') && !git('status', '--porcelain')) {
+      git('merge-base','--is-ancestor',remote,'HEAD');
+      if (remote === git('rev-parse','HEAD') && !git('status','--porcelain')) {
         return current; // Viewing an unchanged checkout does not start a release.
       }
-      previous = git('show', remote + ':' + source);
+      previous = git('show',remote+':'+source);
     }
   }
   const candidate = nextVersion(previous);
   if (current !== candidate) {
     if (previous === null || current !== versionOf(previous)) {
-      throw Error('Check origin/main and the local preview version. Refusing to overwrite ' + current);
+      throw Error('Check origin/main and the local preview version. Refusing to overwrite '+current);
     }
-    writeFileSync(source, content.replace("const RELEASE = '" + current + "';", "const RELEASE = '" + candidate + "';"));
+    writeFileSync(source, content.replace("const RELEASE = '"+current+"';", "const RELEASE = '"+candidate+"';"));
+  }
+  if (existsSync('index.html')) {
+    const html = read('index.html');
+    const synced = html.replace(
+      /(https:\/\/peterkuo\.github\.io\/webApps\/feedback\/\?[^"'<>]*?(?:\?|&amp;|&)v=)v\d{3,}/g,
+      '$1' + candidate
+    );
+    if (synced !== html) writeFileSync('index.html', synced);
   }
   buildOffline();
   return candidate;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  console.log('Preview', preparePreview());
+  console.log('Preview',preparePreview());
 }

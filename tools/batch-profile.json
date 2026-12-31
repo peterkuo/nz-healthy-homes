@@ -1,0 +1,89 @@
+{
+  "version": "1.2.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "NZ-HHS-RVALUE: Strict non-negative hundredths-precision R-value parser (0..20.00, ungrouped, unsigned, max 2 decimals)",
+      "regional": true
+    },
+    "hasFixedHeater18CField": {
+      "kind": "field",
+      "basis": "Fixed non-portable heater >= 18C boolean enum (true / false)",
+      "regional": true
+    },
+    "climateZoneField": {
+      "kind": "field",
+      "basis": "NZ Climate Zone enum (zone1_2 -> R2.9, zone3 -> R3.3)",
+      "regional": true
+    },
+    "ceilingRValueField": {
+      "kind": "field",
+      "basis": "Ceiling insulation R-value (0..20.00, max 2 decimals)",
+      "regional": true
+    },
+    "underfloorRValueField": {
+      "kind": "field",
+      "basis": "Underfloor insulation R-value (0..20.00, >= 1.30 required)",
+      "regional": true
+    },
+    "openableWindowPctField": {
+      "kind": "field",
+      "basis": "Openable window area % of floor area (0..100.00, >= 5.00% required)",
+      "regional": true
+    },
+    "hasExtractorFansField": {
+      "kind": "field",
+      "basis": "Outdoor-vented kitchen/bathroom extractor fans enum (true / false)",
+      "regional": true
+    },
+    "hasDrainageField": {
+      "kind": "field",
+      "basis": "Stormwater drainage and ground moisture barrier enum (true / false)",
+      "regional": true
+    },
+    "maxDraughtGapMmField": {
+      "kind": "field",
+      "basis": "Maximum unreasonable draught gap in mm (0..100.00, <= 3.00 mm required)",
+      "regional": true
+    },
+    "zone12CeilingRCliff": {
+      "kind": "boundary",
+      "basis": "Zone 1-2 ceiling insulation minimum R2.90: 2.89 fails, 2.90 passes",
+      "regional": true
+    },
+    "underfloorRCliff": {
+      "kind": "boundary",
+      "basis": "Underfloor insulation minimum R1.30: 1.29 fails, 1.30 passes",
+      "regional": true
+    },
+    "openableWindowPctCliff": {
+      "kind": "boundary",
+      "basis": "Habitable room openable window minimum 5.00%: 4.99% fails, 5.00% passes",
+      "regional": true
+    },
+    "draughtGapMmCliff": {
+      "kind": "boundary",
+      "basis": "Draught stopping maximum 3.00mm gap: 3.00mm passes, 3.01mm fails",
+      "regional": true
+    }
+  }
+}

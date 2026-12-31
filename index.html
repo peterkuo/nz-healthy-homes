@@ -1,308 +1,244 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-region="NZ">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="NZ Healthy Homes & Notice — offline checklist for New Zealand Tenancy Services 5 Healthy Homes standards and 21/28/42/90-day termination notice date checker.">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Offline New Zealand Healthy Homes Standards (2026) compliance checker: 18°C fixed heating, Zone 1–2 R2.9 vs Zone 3 R3.3 ceiling & R1.3 underfloor insulation, 5% openable windows + extractor fans, moisture/drainage, and <= 3mm draught gaps.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NZ Healthy Homes & Notice">
-  <meta property="og:description" content="Check New Zealand Healthy Homes 5 standards (18°C, insulation, ventilation, moisture, draughts) and 21/28/42/90-day termination notice dates offline.">
-  <title>NZ Healthy Homes &amp; Notice</title>
+  <meta property="og:title" content="NZ Healthy Homes Standards Checker (2026)">
+  <meta property="og:description" content="Check all 5 mandatory NZ Healthy Homes statutory thresholds offline: 18°C heating, R2.9/R3.3 & R1.3 insulation, 5% windows + fans, moisture/drainage, and <= 3mm draught stopping.">
+  <title>NZ Healthy Homes Standards Checker (2026)</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://taione.goatcounter.com; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/app-192.png">
+  <link rel="icon" href="./icons/app-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-shell.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
-  <script defer src="./versions.js"></script>
   <!-- /web:head -->
 </head>
 <body>
-  <main>
+  <a class="skip-link" href="#main" data-text="skipToMain">Skip to calculator</a>
+  <main id="main">
     <header class="topbar">
       <div class="brand">
         <div class="title-row">
-          <strong id="appTitle" data-text="appTitle">NZ Healthy Homes &amp; Notice</strong>
-          <span class="region-badge" data-text="regionBadge">NZ Only</span>
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M6.5 11.5L12 7l5.5 4.5V17h-3.5v-3.5h-4V17H6.5v-5.5z" fill="none"></path>
+          </svg>
+          <strong data-text="appName">NZ Healthy Homes 2026</strong>
         </div>
-        <span class="ver-wrap" dir="ltr">
-          <small id="version"></small>
-          <small class="beta-tag">· Beta</small>
-          <small class="byline">by TaiOne</small>
-        </span>
+        <span class="sub" data-text="appSub">Tenancy Services (MBIE) · 18°C · R2.9/R3.3 &amp; R1.3 · 5% + Fans · ≤ 3mm</span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
-        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+        <label class="sr-only" for="langSelect" data-text="langLabel">Language</label>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="en" selected>EN</option>
+          <option value="zh-TW">繁體中文</option>
+        </select>
+        <a id="offline" class="btn-ghost" href="./offline.html" download="nz-healthy-homes-offline.html" data-text="offlineSave" data-title="offlineTitle">Offline version</a>
+        <button id="aboutBtn" type="button" class="btn-ghost" data-text="about">About</button>
       </div>
     </header>
 
-    <section class="card hero-card" aria-live="polite">
-      <div class="hero-split">
-        <div class="hero-pane">
-          <div class="hero-head">
-            <span class="label" data-text="heroNoticeLabel">Earliest termination date</span>
-            <span id="noticeBadge" class="status-pill" data-status="neutral">Tenant 21d</span>
-          </div>
-          <output id="endDateValue" class="hero-num" dir="ltr">—</output>
-          <span id="noticeSub" class="sub-metric num"></span>
-        </div>
-        <div class="hero-pane hero-pane-sep">
-          <div class="hero-head">
-            <span class="label" data-text="heroHhLabel">Healthy Homes check</span>
-            <span id="hhBadge" class="status-pill" data-status="progress">Checking (0/5)</span>
-          </div>
-          <output id="hhScoreValue" class="hero-num" dir="ltr">0 / 5</output>
-          <span id="hhSub" class="sub-metric num"></span>
-        </div>
-      </div>
+    <div class="law-banner" role="note">
+      <span class="law-pill" data-text="lawBadge">NZ Healthy Homes Regs 2019 (Full Compliance 2025–2026) · 5 Mandatory Pillars · Max Penalty NZ$7,200</span>
+    </div>
+
+    <div id="alertHost" class="alert-host" aria-live="polite"></div>
+
+    <section class="mobile-summary-strip" aria-label="NZ Healthy Homes Summary">
+      <div class="ms-item"><span data-text="msStatus">Status</span><strong id="msStatusVal">Compliant</strong></div>
+      <div class="ms-item"><span data-text="msPillars">Pillars</span><strong id="msPillarsVal">5 / 5</strong></div>
+      <div class="ms-item"><span data-text="msPenalty">Max Penalty</span><strong id="msPenaltyVal">NZ$0</strong></div>
     </section>
 
-    <section class="card">
-      <div class="section-head">
-        <h2 class="section-title" data-text="noticeSectionTitle">Termination Notice Checker</h2>
-      </div>
-
-      <div class="field">
-        <span class="label" data-text="noticePresetLabel">Notice period (RTA 2025–2026)</span>
-        <div class="preset-grid" role="group">
-          <button type="button" class="seg-btn" data-notice="21" aria-pressed="true">
-            <strong data-text="notice21">21 days</strong>
-            <small data-text="notice21Sub">Tenant periodic</small>
-          </button>
-          <button type="button" class="seg-btn" data-notice="28" aria-pressed="false">
-            <strong data-text="notice28">28 days</strong>
-            <small data-text="notice28Sub">Boarding / Legacy</small>
-          </button>
-          <button type="button" class="seg-btn" data-notice="42" aria-pressed="false">
-            <strong data-text="notice42">42 days</strong>
-            <small data-text="notice42Sub">Landlord ground</small>
-          </button>
-          <button type="button" class="seg-btn" data-notice="90" aria-pressed="false">
-            <strong data-text="notice90">90 days</strong>
-            <small data-text="notice90Sub">No-cause / Window</small>
-          </button>
+    <div class="calc-grid">
+      <section class="panel inputs-panel" aria-labelledby="inputsHeading">
+        <div class="section-head">
+          <h1 id="inputsHeading" data-text="inputsHeading">Property Measurements &amp; Checks (2026)</h1>
+          <button id="resetBtn" type="button" class="btn-sm" data-text="resetBtn">Reset</button>
         </div>
-        <p id="noticeRuleHint" class="rule-hint"></p>
-      </div>
 
-      <div class="field">
-        <span class="label" data-text="deliveryLabel">Delivery method (RTA s 136 service time)</span>
-        <div class="preset-grid" role="group">
-          <button type="button" class="seg-btn" data-delivery="hand" aria-pressed="true">
-            <strong data-text="delivHand">Hand / Email &lt;5pm</strong>
-            <small data-text="delivHandSub">+0 working days</small>
-          </button>
-          <button type="button" class="seg-btn" data-delivery="email_late" aria-pressed="false">
-            <strong data-text="delivEmailLate">Email ≥5pm</strong>
-            <small data-text="delivEmailLateSub">+1 working day</small>
-          </button>
-          <button type="button" class="seg-btn" data-delivery="letterbox" aria-pressed="false">
-            <strong data-text="delivLetterbox">Letterbox / Door</strong>
-            <small data-text="delivLetterboxSub">+2 working days</small>
-          </button>
-          <button type="button" class="seg-btn" data-delivery="post" aria-pressed="false">
-            <strong data-text="delivPost">Standard Post</strong>
-            <small data-text="delivPostSub">+4 working days</small>
-          </button>
+        <div class="preset-row" role="group" aria-label="Quick scenarios">
+          <button type="button" class="chip" data-preset="compliantZ12" data-text="presetCompliant">Compliant Z1–2</button>
+          <button type="button" class="chip" data-preset="zone3R29Fail" data-text="presetZone3Fail">Zone 3 R2.9 Fail</button>
+          <button type="button" class="chip" data-preset="window4Fail" data-text="presetWindowFail">4% Window Fail</button>
+          <button type="button" class="chip" data-preset="draught5Fail" data-text="presetDraughtFail">5mm Draught Fail</button>
         </div>
-      </div>
 
-      <div class="date-row">
-        <div class="field date-field">
-          <label for="servedDate" class="label" data-text="servedDateLabel">Date notice given / sent</label>
-          <div class="date-input-wrap">
-            <input id="servedDate" type="date">
-            <button id="todayBtn" type="button" class="btn-today" data-text="todayBtn">Today</button>
+        <div class="fields-grid">
+          <div class="field field-wide">
+            <label for="climateZone" data-text="lblClimateZone">NZ Climate Zone (Ceiling R-Value)</label>
+            <select id="climateZone" name="climateZone">
+              <option value="zone1_2" data-text="optZone12" selected>Zones 1–2 (Req R2.9)</option>
+              <option value="zone3" data-text="optZone3">Zone 3 (Req R3.3)</option>
+            </select>
+            <small class="hint" data-text="hintClimateZone">Zones 1–2 (most North Island) require ≥ R2.9; Zone 3 (South Island &amp; Central Plateau) requires ≥ R3.3.</small>
           </div>
-        </div>
-      </div>
 
-      <div class="breakdown-grid">
-        <div class="bd-cell">
-          <span data-text="bdDeemed">Deemed received</span>
-          <strong id="deemedDateVal" class="num" dir="ltr">—</strong>
-        </div>
-        <div class="bd-cell">
-          <span data-text="bdStart">Notice Day 1</span>
-          <strong id="startDateVal" class="num" dir="ltr">—</strong>
-        </div>
-        <div class="bd-cell">
-          <span data-text="bdServiceDelay">Service delay</span>
-          <strong id="serviceDelayVal" class="num" dir="ltr">—</strong>
-        </div>
-        <div class="bd-cell">
-          <span data-text="bdTotal">Total from send</span>
-          <strong id="totalDaysVal" class="num accent-text" dir="ltr">—</strong>
-        </div>
-      </div>
-      <p id="blackoutNote" class="rule-hint" hidden data-text="blackoutNote"></p>
-    </section>
-
-    <section class="card">
-      <div class="section-head">
-        <h2 class="section-title" data-text="hhSectionTitle">Healthy Homes 5 Standards</h2>
-        <span id="hhProgressText" class="muted num"></span>
-      </div>
-
-      <div class="std-list">
-        <div class="std-row" data-std-row="heating">
-          <div class="std-info">
-            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/><circle cx="11.5" cy="17.5" r="1.5"/></svg>
-            <div class="std-copy">
-              <div class="std-title-line">
-                <strong data-text="stdHeatingTitle">1. Heating</strong>
-                <span class="std-metric num">≥ 18°C</span>
-              </div>
-              <p data-text="stdHeatingDesc"></p>
-            </div>
+          <div class="field">
+            <label for="ceilingRValue" data-text="lblCeilingR">Ceiling Insulation (R-Value)</label>
+            <input id="ceilingRValue" name="ceilingRValue" type="text" inputmode="decimal" autocomplete="off" value="3.3">
+            <small class="hint" data-text="hintCeilingR">Min R2.9 (Z1–2) or R3.3 (Z3).</small>
           </div>
-          <div class="std-actions" role="group">
-            <button type="button" class="std-btn" data-std="heating" data-val="pass" data-text="btnPass">Pass</button>
-            <button type="button" class="std-btn" data-std="heating" data-val="fail" data-text="btnIssue">Issue</button>
+
+          <div class="field">
+            <label for="underfloorRValue" data-text="lblUnderfloorR">Underfloor Insulation (R-Value)</label>
+            <input id="underfloorRValue" name="underfloorRValue" type="text" inputmode="decimal" autocomplete="off" value="1.3">
+            <small class="hint" data-text="hintUnderfloorR">Min R1.3 across all zones.</small>
+          </div>
+
+          <div class="field">
+            <label for="openableWindowPct" data-text="lblWindowPct">Openable Window Area (%)</label>
+            <input id="openableWindowPct" name="openableWindowPct" type="text" inputmode="decimal" autocomplete="off" value="5">
+            <small class="hint" data-text="hintWindowPct">Min 5% of room floor area.</small>
+          </div>
+
+          <div class="field">
+            <label for="maxDraughtGapMm" data-text="lblDraughtMm">Max Draught Gap (mm)</label>
+            <input id="maxDraughtGapMm" name="maxDraughtGapMm" type="text" inputmode="decimal" autocomplete="off" value="2">
+            <small class="hint" data-text="hintDraughtMm">Must be ≤ 3.00 mm.</small>
+          </div>
+
+          <div class="field field-wide">
+            <label for="hasFixedHeater18C" data-text="lblHeating">1. Heating — Fixed Heater ≥ 18°C</label>
+            <select id="hasFixedHeater18C" name="hasFixedHeater18C">
+              <option value="true" data-text="optHeaterYes" selected>Yes (Fixed ≥ 18°C)</option>
+              <option value="false" data-text="optHeaterNo">No (Portable / None)</option>
+            </select>
+            <small class="hint" data-text="hintHeating">Main living room must have a fixed, non-portable heater sized to heat to at least 18°C.</small>
+          </div>
+
+          <div class="field field-wide">
+            <label for="hasExtractorFans" data-text="lblFans">3b. Ventilation — Extractor Fans</label>
+            <select id="hasExtractorFans" name="hasExtractorFans">
+              <option value="true" data-text="optFansYes" selected>Yes (Outdoor-vented)</option>
+              <option value="false" data-text="optFansNo">No (Missing / Recirc.)</option>
+            </select>
+            <small class="hint" data-text="hintFans">Kitchens and bathrooms require outdoor-vented extractor fans meeting minimum airflow.</small>
+          </div>
+
+          <div class="field field-wide">
+            <label for="hasDrainageAndMoistureBarrier" data-text="lblMoisture">4. Moisture Ingress &amp; Drainage</label>
+            <select id="hasDrainageAndMoistureBarrier" name="hasDrainageAndMoistureBarrier">
+              <option value="true" data-text="optMoistureYes" selected>Yes (Drain + Barrier)</option>
+              <option value="false" data-text="optMoistureNo">No (Missing / Issue)</option>
+            </select>
+            <small class="hint" data-text="hintMoisture">Efficient stormwater drainage plus ground moisture barrier where an enclosed subfloor exists.</small>
           </div>
         </div>
 
-        <div class="std-row" data-std-row="insulation">
-          <div class="std-info">
-            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 12v8h14v-8"/><path d="M8 14h8"/></svg>
-            <div class="std-copy">
-              <div class="std-title-line">
-                <strong data-text="stdInsulationTitle">2. Insulation</strong>
-                <span class="std-metric num">120mm / R1.3</span>
-              </div>
-              <p data-text="stdInsulationDesc"></p>
-            </div>
+        <div class="storage-bar">
+          <label class="toggle-label">
+            <input id="saveToggle" type="checkbox">
+            <span data-text="saveToggle">Save settings in this browser</span>
+          </label>
+          <div class="clear-controls">
+            <button id="clearSavedBtn" type="button" class="btn-sm" hidden data-text="clearSaved">Clear saved data</button>
+            <button id="confirmClearBtn" type="button" class="btn-sm btn-danger" hidden data-text="confirmClear">Confirm clear?</button>
+            <button id="cancelClearBtn" type="button" class="btn-sm" hidden data-text="cancelBtn">Cancel</button>
           </div>
-          <div class="std-actions" role="group">
-            <button type="button" class="std-btn" data-std="insulation" data-val="pass" data-text="btnPass">Pass</button>
-            <button type="button" class="std-btn" data-std="insulation" data-val="fail" data-text="btnIssue">Issue</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="section-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Statutory Compliance Assessment</h2>
+          <div class="action-row">
+            <button id="copyBtn" type="button" class="btn-sm" data-text="copyBtn">Copy</button>
+            <button id="csvBtn" type="button" class="btn-sm" data-text="csvBtn">Export CSV</button>
+            <button id="shareBtn" type="button" class="btn-sm" data-text="shareBtn">Share</button>
+            <button id="printBtn" type="button" class="btn-sm" data-text="printBtn">Print A4</button>
           </div>
         </div>
 
-        <div class="std-row" data-std-row="ventilation">
-          <div class="std-info">
-            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13a3 3 0 1 0-3-3"/><path d="M3 14h15a3 3 0 1 1-3 3"/><path d="M3 11h9"/></svg>
-            <div class="std-copy">
-              <div class="std-title-line">
-                <strong data-text="stdVentilationTitle">3. Ventilation</strong>
-                <span class="std-metric num">5% / Fans</span>
-              </div>
-              <p data-text="stdVentilationDesc"></p>
-            </div>
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi kpi-primary">
+            <span class="kpi-label" data-text="kpiOverall">Overall Status</span>
+            <strong id="kpiOverallVal" class="kpi-value">Compliant (5/5)</strong>
           </div>
-          <div class="std-actions" role="group">
-            <button type="button" class="std-btn" data-std="ventilation" data-val="pass" data-text="btnPass">Pass</button>
-            <button type="button" class="std-btn" data-std="ventilation" data-val="fail" data-text="btnIssue">Issue</button>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiReqCeiling">Required Ceiling R</span>
+            <strong id="kpiReqCeilingVal" class="kpi-value">R 2.90</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiFailed">Failed Pillars</span>
+            <strong id="kpiFailedVal" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label" data-text="kpiPenalty">Max Penalty Exposure</span>
+            <strong id="kpiPenaltyVal" class="kpi-value">NZ$0</strong>
           </div>
         </div>
 
-        <div class="std-row" data-std-row="moisture">
-          <div class="std-info">
-            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7l5.3 6.2a7 7 0 1 1-10.6 0L12 2.7z"/></svg>
-            <div class="std-copy">
-              <div class="std-title-line">
-                <strong data-text="stdMoistureTitle">4. Moisture &amp; Drainage</strong>
-                <span class="std-metric num">Drain + Barrier</span>
-              </div>
-              <p data-text="stdMoistureDesc"></p>
-            </div>
-          </div>
-          <div class="std-actions" role="group">
-            <button type="button" class="std-btn" data-std="moisture" data-val="pass" data-text="btnPass">Pass</button>
-            <button type="button" class="std-btn" data-std="moisture" data-val="fail" data-text="btnIssue">Issue</button>
-          </div>
+        <div class="breakdown-block">
+          <h3 data-text="breakdownHeading">5 Mandatory Healthy Homes Pillars</h3>
+          <dl class="kv-list">
+            <div><dt data-text="rowHeating">1. Heating (≥ 18°C Fixed)</dt><dd id="rowHeatingVal">—</dd></div>
+            <div><dt data-text="rowCeiling">2a. Ceiling Insulation</dt><dd id="rowCeilingVal">—</dd></div>
+            <div><dt data-text="rowUnderfloor">2b. Underfloor Insulation</dt><dd id="rowUnderfloorVal">—</dd></div>
+            <div><dt data-text="rowWindow">3a. Openable Windows (≥ 5%)</dt><dd id="rowWindowVal">—</dd></div>
+            <div><dt data-text="rowFans">3b. Extractor Fans</dt><dd id="rowFansVal">—</dd></div>
+            <div><dt data-text="rowMoisture">4. Moisture &amp; Drainage</dt><dd id="rowMoistureVal">—</dd></div>
+            <div><dt data-text="rowDraught">5. Draught Stopping (≤ 3mm)</dt><dd id="rowDraughtVal">—</dd></div>
+            <div><dt data-text="rowPenalty">Exemplary Damages Cap</dt><dd id="rowPenaltyVal">—</dd></div>
+          </dl>
         </div>
 
-        <div class="std-row" data-std-row="draught">
-          <div class="std-info">
-            <svg class="std-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18"/><circle cx="13" cy="12" r="1"/></svg>
-            <div class="std-copy">
-              <div class="std-title-line">
-                <strong data-text="stdDraughtTitle">5. Draught Stopping</strong>
-                <span class="std-metric num">≤ 3mm</span>
-              </div>
-              <p data-text="stdDraughtDesc"></p>
-            </div>
+        <p id="toastStatus" class="toast-status" role="status" aria-live="polite"></p>
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <div class="section-head">
+            <label for="manualCopyArea" data-text="manualCopyLabel">Clipboard blocked — select and copy text below:</label>
+            <button id="closeManualCopyBtn" type="button" class="btn-sm" data-text="close">Close</button>
           </div>
-          <div class="std-actions" role="group">
-            <button type="button" class="std-btn" data-std="draught" data-val="pass" data-text="btnPass">Pass</button>
-            <button type="button" class="std-btn" data-std="draught" data-val="fail" data-text="btnIssue">Issue</button>
-          </div>
+          <textarea id="manualCopyArea" readonly rows="4"></textarea>
         </div>
-      </div>
+      </section>
+    </div>
 
-      <div class="action-row">
-        <button id="copySummary" type="button" class="btn-secondary">
-          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span data-text="copySummary">Copy summary</span>
-        </button>
-        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
-      </div>
-      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    <section class="panel sources-panel" aria-labelledby="sourcesHeading">
+      <h2 id="sourcesHeading" data-text="sourcesHeading">2025–2026 NZ Statutory Basis &amp; Scope</h2>
+      <p class="caveat" data-text="caveatText"></p>
+      <ul class="source-list">
+        <li><a href="https://www.tenancy.govt.nz/healthy-homes/" target="_blank" rel="noopener noreferrer">Tenancy Services (MBIE NZ) — Healthy Homes Standards Overview (Heating, Insulation, Ventilation, Moisture, Draught)</a></li>
+        <li><a href="https://www.tenancy.govt.nz/healthy-homes/insulation-standard/" target="_blank" rel="noopener noreferrer">Tenancy Services (MBIE NZ) — Insulation Standard (Minimum Ceiling R2.9 Zones 1–2 / R3.3 Zone 3 &amp; Underfloor R1.3)</a></li>
+      </ul>
     </section>
   </main>
 
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help &amp; Legal Basis</h2>
-      <button id="close" aria-label="Close">×</button>
-    </form>
-
-    <button id="share" type="button" data-text="share">Share this tool</button>
-
-    <section class="help-section">
-      <h3 data-text="regionHeading">Applicable Country &amp; Disclaimer (NZ)</h3>
-      <p data-text="regionNotice"></p>
-    </section>
-
-    <section class="help-section">
-      <h3 data-text="constantsHeading">2025–2026 Official Legal Constants</h3>
-      <p data-text="constantsNotice"></p>
-    </section>
-
+  <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="dialog-head">
+      <h2 id="aboutTitle" data-text="about">About</h2>
+      <button id="closeAboutBtn" type="button" class="btn-sm" data-text="close">Close</button>
+    </div>
+    <p data-text="aboutBody"></p>
+    <p class="meta-line">Rule Set: <code>nz-healthy-homes-2025-2026</code> · <span id="activeVersion">v003</span> · <a href="./LICENSE" dir="ltr">MIT License</a> · <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer">webApps</a></p>
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="nz-healthy-homes.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
+    <div class="update-row">
+      <span data-text="browserUpdates">Automatic online updates</span>
+      <button id="update" type="button" class="btn-sm" hidden data-text="checkUpdate">Check for updates</button>
+      <span id="updateStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div id="versions" hidden>
+      <p id="versionNotice"></p>
+      <div id="pastVersions"></div>
+      <button id="allVersions" type="button" class="btn-sm" hidden></button>
+    </div>
     <!-- /web:install -->
-
-    <footer>
-      <p data-text="author"></p>
-      <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=nz-healthy-homes&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      </div>
-    </footer>
   </dialog>
-
-  <div id="toast" popover="manual" role="status" aria-live="polite">
-    <span id="toastText"></span>
-    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
-  </div>
 </body>
 </html>

@@ -1,0 +1,182 @@
+{
+  "appId": "nz-healthy-homes",
+  "defaultEvaluationDate": "2026-06-01",
+  "defaults": {
+    "hasFixedHeater18C": "true",
+    "climateZone": "zone1_2",
+    "ceilingRValue": "3.3",
+    "underfloorRValue": "1.3",
+    "openableWindowPct": "5",
+    "hasExtractorFans": "true",
+    "hasDrainageAndMoistureBarrier": "true",
+    "maxDraughtGapMm": "2"
+  },
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,000",
+        null
+      ],
+      "min": "0",
+      "max": "100000",
+      "extra": [
+        ["0", 0],
+        ["2.9", 290],
+        ["2.89", 289],
+        ["3.3", 330],
+        ["1.3", 130],
+        ["-1", null],
+        ["2.899", null]
+      ],
+      "basis": "NZ-HHS-RVALUE: Strict non-negative hundredths-precision R-value parser (0..20.00, ungrouped, unsigned, max 2 decimals)"
+    },
+    "fields": {
+      "hasFixedHeater18CField": {
+        "field": "hasFixedHeater18C",
+        "outputId": "passHeating",
+        "evaluationDate": "2026-06-01",
+        "valid": ["false", false],
+        "cases": [["", null], ["yes", null], ["1", null]],
+        "basis": "Fixed non-portable heater >= 18C boolean enum (true / false)"
+      },
+      "climateZoneField": {
+        "field": "climateZone",
+        "outputId": "reqCeilingRHundredths",
+        "evaluationDate": "2026-06-01",
+        "valid": ["zone3", 330],
+        "cases": [["", null], ["zone1", null], ["zone4", null]],
+        "basis": "NZ Climate Zone enum (zone1_2 -> R2.9, zone3 -> R3.3)"
+      },
+      "ceilingRValueField": {
+        "field": "ceilingRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "valid": ["2.89", false],
+        "cases": [["", null], ["-0.1", null], ["20.01", null], ["2.899", null]],
+        "basis": "Ceiling insulation R-value (0..20.00, max 2 decimals)"
+      },
+      "underfloorRValueField": {
+        "field": "underfloorRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "valid": ["1.29", false],
+        "cases": [["", null], ["-1", null], ["20.01", null], ["1.299", null]],
+        "basis": "Underfloor insulation R-value (0..20.00, >= 1.30 required)"
+      },
+      "openableWindowPctField": {
+        "field": "openableWindowPct",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "valid": ["4.99", false],
+        "cases": [["", null], ["-1", null], ["100.01", null], ["5.001", null]],
+        "basis": "Openable window area % of floor area (0..100.00, >= 5.00% required)"
+      },
+      "hasExtractorFansField": {
+        "field": "hasExtractorFans",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "valid": ["false", false],
+        "cases": [["", null], ["no", null], ["0", null]],
+        "basis": "Outdoor-vented kitchen/bathroom extractor fans enum (true / false)"
+      },
+      "hasDrainageField": {
+        "field": "hasDrainageAndMoistureBarrier",
+        "outputId": "passMoisture",
+        "evaluationDate": "2026-06-01",
+        "valid": ["false", false],
+        "cases": [["", null], ["yes", null], ["0", null]],
+        "basis": "Stormwater drainage and ground moisture barrier enum (true / false)"
+      },
+      "maxDraughtGapMmField": {
+        "field": "maxDraughtGapMm",
+        "outputId": "passDraught",
+        "evaluationDate": "2026-06-01",
+        "valid": ["3.01", false],
+        "cases": [["", null], ["-0.5", null], ["100.01", null], ["3.001", null]],
+        "basis": "Maximum unreasonable draught gap in mm (0..100.00, <= 3.00 mm required)"
+      }
+    },
+    "boundaries": {
+      "zone12CeilingRCliff": {
+        "field": "ceilingRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "before": ["2.89", false],
+        "at": ["2.9", true],
+        "after": ["2.91", true],
+        "basis": "Zone 1-2 ceiling insulation minimum R2.90: 2.89 fails, 2.90 passes"
+      },
+      "underfloorRCliff": {
+        "field": "underfloorRValue",
+        "outputId": "passInsulation",
+        "evaluationDate": "2026-06-01",
+        "before": ["1.29", false],
+        "at": ["1.3", true],
+        "after": ["1.31", true],
+        "basis": "Underfloor insulation minimum R1.30: 1.29 fails, 1.30 passes"
+      },
+      "openableWindowPctCliff": {
+        "field": "openableWindowPct",
+        "outputId": "passVentilation",
+        "evaluationDate": "2026-06-01",
+        "before": ["4.99", false],
+        "at": ["5", true],
+        "after": ["5.01", true],
+        "basis": "Habitable room openable window minimum 5.00%: 4.99% fails, 5.00% passes"
+      },
+      "draughtGapMmCliff": {
+        "field": "maxDraughtGapMm",
+        "outputId": "passDraught",
+        "evaluationDate": "2026-06-01",
+        "before": ["2.99", true],
+        "at": ["3", true],
+        "after": ["3.01", false],
+        "basis": "Draught stopping maximum 3.00mm gap: 3.00mm passes, 3.01mm fails"
+      }
+    }
+  },
+  "cases": [
+    ["O01", "LAW-SPEC Case 1: Zone 3 all 5 pillars met (R3.3/R1.3, 5%, 2mm)", {"climateZone": "zone3", "ceilingRValue": "3.3"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 0, "underfloorShortfallHundredths": 0, "windowShortfallHundredths": 0, "draughtExcessHundredths": 0, "passHeating": true, "passInsulation": true, "passVentilation": true, "passMoisture": true, "passDraught": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Zone 3 req R3.3 met, all 5 pillars pass -> compliant, NZD 0"],
+    ["O02", "LAW-SPEC Case 2: Portable heater only (heating fails)", {"hasFixedHeater18C": "false"}, {"passHeating": false, "passInsulation": true, "passVentilation": true, "passMoisture": true, "passDraught": true, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "No fixed 18C heater -> heating fails, 4/5 -> non-compliant, NZD 7,200"],
+    ["O03", "LAW-SPEC Case 3: Zone 3 ceiling R2.9 < R3.3 (insulation fails)", {"climateZone": "zone3", "ceilingRValue": "2.9", "underfloorRValue": "1.3"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 40, "underfloorShortfallHundredths": 0, "passInsulation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Zone 3 requires R3.30; R2.90 is 0.40 short -> insulation fails"],
+    ["O04", "LAW-SPEC Case 4: Openable window 4% < 5% (ventilation fails)", {"openableWindowPct": "4", "hasExtractorFans": "true"}, {"windowShortfallHundredths": 100, "passVentilation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "4.00% < 5.00% required -> 1.00% short, ventilation fails"],
+    ["O05", "LAW-SPEC Case 5: Draught gap 5mm > 3mm (draught fails)", {"maxDraughtGapMm": "5"}, {"draughtExcessHundredths": 200, "passDraught": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "5.00mm > 3.00mm cap -> 2.00mm excess, draught stopping fails"],
+    ["O06", "Default Zone 1-2 compliant (R3.3/R1.3, 5%, 2mm)", {}, {"reqCeilingRHundredths": 290, "ceilingShortfallHundredths": 0, "underfloorShortfallHundredths": 0, "windowShortfallHundredths": 0, "draughtExcessHundredths": 0, "passHeating": true, "passInsulation": true, "passVentilation": true, "passMoisture": true, "passDraught": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Zone 1-2 req R2.90; R3.30 exceeds threshold -> all 5 pass"],
+    ["O07", "CLIFF Zone 1-2 ceiling R2.89 (0.01 short -> fail)", {"climateZone": "zone1_2", "ceilingRValue": "2.89"}, {"reqCeilingRHundredths": 290, "ceilingShortfallHundredths": 1, "passInsulation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "2.89 < 2.90 -> shortfall 0.01, fails"],
+    ["O08", "CLIFF Zone 1-2 ceiling exact R2.90 (pass)", {"climateZone": "zone1_2", "ceilingRValue": "2.9"}, {"reqCeilingRHundredths": 290, "ceilingShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Exact R2.90 in Zone 1-2 passes"],
+    ["O09", "CLIFF Zone 1-2 ceiling R2.91 (pass)", {"climateZone": "zone1_2", "ceilingRValue": "2.91"}, {"reqCeilingRHundredths": 290, "ceilingShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "2.91 > 2.90 -> passes"],
+    ["O10", "CLIFF Zone 3 ceiling R3.29 (0.01 short -> fail)", {"climateZone": "zone3", "ceilingRValue": "3.29"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 1, "passInsulation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "3.29 < 3.30 -> shortfall 0.01, fails"],
+    ["O11", "CLIFF Zone 3 ceiling exact R3.30 (pass)", {"climateZone": "zone3", "ceilingRValue": "3.30"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Exact R3.30 in Zone 3 passes"],
+    ["O12", "CLIFF Zone 3 ceiling R3.31 (pass)", {"climateZone": "zone3", "ceilingRValue": "3.31"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "3.31 > 3.30 -> passes"],
+    ["O13", "Zone 1-2 zero ceiling R0.00 (2.90 short)", {"climateZone": "zone1_2", "ceilingRValue": "0"}, {"reqCeilingRHundredths": 290, "ceilingShortfallHundredths": 290, "passInsulation": false, "passedPillars": 4, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Uninsulated ceiling in Zone 1-2 -> 2.90 shortfall"],
+    ["O14", "Zone 3 zero ceiling R0.00 (3.30 short)", {"climateZone": "zone3", "ceilingRValue": "0"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 330, "passInsulation": false, "passedPillars": 4, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Uninsulated ceiling in Zone 3 -> 3.30 shortfall"],
+    ["O15", "CLIFF Underfloor R1.29 (0.01 short -> fail)", {"underfloorRValue": "1.29"}, {"underfloorShortfallHundredths": 1, "passInsulation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "1.29 < 1.30 -> underfloor fails"],
+    ["O16", "CLIFF Underfloor exact R1.30 (pass)", {"underfloorRValue": "1.30"}, {"underfloorShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Exact R1.30 passes"],
+    ["O17", "CLIFF Underfloor R1.31 (pass)", {"underfloorRValue": "1.31"}, {"underfloorShortfallHundredths": 0, "passInsulation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "1.31 > 1.30 passes"],
+    ["O18", "Underfloor zero R0.00 with high ceiling R6.0 (insulation still fails)", {"ceilingRValue": "6", "underfloorRValue": "0"}, {"ceilingShortfallHundredths": 0, "underfloorShortfallHundredths": 130, "passInsulation": false, "passedPillars": 4, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Both ceiling AND underfloor must meet minimums"],
+    ["O19", "CLIFF Openable window 4.99% (0.01% short -> fail)", {"openableWindowPct": "4.99"}, {"windowShortfallHundredths": 1, "passVentilation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "4.99% < 5.00% fails"],
+    ["O20", "CLIFF Openable window exact 5.00% (pass)", {"openableWindowPct": "5.00"}, {"windowShortfallHundredths": 0, "passVentilation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Exact 5.00% with extractor fans passes"],
+    ["O21", "CLIFF Openable window 5.01% (pass)", {"openableWindowPct": "5.01"}, {"windowShortfallHundredths": 0, "passVentilation": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "5.01% passes"],
+    ["O22", "Openable window 0% (5.00% short -> fail)", {"openableWindowPct": "0"}, {"windowShortfallHundredths": 500, "passVentilation": false, "passedPillars": 4, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "0% openable window fails"],
+    ["O23", "Openable window 10% but NO extractor fans (ventilation fails)", {"openableWindowPct": "10", "hasExtractorFans": "false"}, {"windowShortfallHundredths": 0, "passVentilation": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Extractor fans mandatory in kitchens and bathrooms"],
+    ["O24", "Moisture & drainage barrier missing (moisture fails)", {"hasDrainageAndMoistureBarrier": "false"}, {"passMoisture": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "Missing drainage/moisture barrier fails pillar 4"],
+    ["O25", "CLIFF Draught gap 2.99mm (pass)", {"maxDraughtGapMm": "2.99"}, {"draughtExcessHundredths": 0, "passDraught": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "2.99mm <= 3.00mm passes"],
+    ["O26", "CLIFF Draught gap exact 3.00mm (pass)", {"maxDraughtGapMm": "3"}, {"draughtExcessHundredths": 0, "passDraught": true, "passedPillars": 5, "failedPillars": 0, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Exact 3.00mm passes"],
+    ["O27", "CLIFF Draught gap 3.01mm (0.01mm excess -> fail)", {"maxDraughtGapMm": "3.01"}, {"draughtExcessHundredths": 1, "passDraught": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "3.01mm > 3.00mm fails"],
+    ["O28", "CLIFF Draught gap 3.1mm (0.10mm excess -> fail)", {"maxDraughtGapMm": "3.1"}, {"draughtExcessHundredths": 10, "passDraught": false, "passedPillars": 4, "failedPillars": 1, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "3.10mm > 3.00mm fails"],
+    ["O29", "Zero draught gap 0mm (pass)", {"maxDraughtGapMm": "0"}, {"draughtExcessHundredths": 0, "passDraught": true, "passedPillars": 5, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "0.00mm draught gap passes"],
+    ["O30", "2 pillars fail (heating + draught 4.5mm -> 3/5)", {"hasFixedHeater18C": "false", "maxDraughtGapMm": "4.5"}, {"draughtExcessHundredths": 150, "passHeating": false, "passDraught": false, "passedPillars": 3, "failedPillars": 2, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "3 pass, 2 fail -> non-compliant"],
+    ["O31", "3 pillars fail (Zone 3 R2.5 + window 3% + moisture -> 2/5)", {"climateZone": "zone3", "ceilingRValue": "2.5", "openableWindowPct": "3", "hasDrainageAndMoistureBarrier": "false"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 80, "windowShortfallHundredths": 200, "passInsulation": false, "passVentilation": false, "passMoisture": false, "passedPillars": 2, "failedPillars": 3, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "2 pass, 3 fail -> non-compliant"],
+    ["O32", "All 5 pillars fail (0/5 -> NZD 7,200 exposure)", {"hasFixedHeater18C": "false", "climateZone": "zone3", "ceilingRValue": "1.5", "underfloorRValue": "0.5", "openableWindowPct": "2.5", "hasExtractorFans": "false", "hasDrainageAndMoistureBarrier": "false", "maxDraughtGapMm": "8"}, {"reqCeilingRHundredths": 330, "ceilingShortfallHundredths": 180, "underfloorShortfallHundredths": 80, "windowShortfallHundredths": 250, "draughtExcessHundredths": 500, "passHeating": false, "passInsulation": false, "passVentilation": false, "passMoisture": false, "passDraught": false, "passedPillars": 0, "failedPillars": 5, "overallCompliant": false, "maxPenaltyExposureNzd": 7200}, "All 5 pillars fail -> 0/5, NZD 7,200 exposure"],
+    ["O33", "WINDOW START 2025-07-01: Mandatory private compliance active", {"climateZone": "zone3", "ceilingRValue": "3.3"}, {"reqCeilingRHundredths": 330, "passedPillars": 5, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Full private rental compliance mandatory from 2025-07-01", "2025-07-01", "boundary"],
+    ["O34", "WINDOW END 2026-12-31: Active law window end", {"climateZone": "zone1_2", "ceilingRValue": "2.9", "maxDraughtGapMm": "3"}, {"reqCeilingRHundredths": 290, "passedPillars": 5, "overallCompliant": true, "maxPenaltyExposureNzd": 0}, "Active law window end 2026-12-31", "2026-12-31", "boundary"]
+  ]
+}
