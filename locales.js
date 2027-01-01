@@ -104,7 +104,8 @@ const messages = {
     clearCorruptOnly: 'Clear storage',
     resetInputsToo: 'Clear & reset inputs',
     clearFailedNotice: 'Could not clear browser storage.',
-    retryClear: 'Retry'
+    retryClear: 'Retry',
+    shareApp: "Share this app"
   },
   'zh-TW': {
     title: '紐西蘭健康住宅標準合規檢查器 (2026)',
@@ -209,7 +210,8 @@ const messages = {
     clearCorruptOnly: '清除儲存',
     resetInputsToo: '清除並重設輸入',
     clearFailedNotice: '無法清除瀏覽器儲存空間。',
-    retryClear: '重試'
+    retryClear: '重試',
+    shareApp: "分享這個 App"
   }
 };
 
